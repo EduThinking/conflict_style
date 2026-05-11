@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>갈등유형 자가진단</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js"></script>
+  <style>
+    :root,[data-theme="light"]{
+      --text-xs:clamp(.75rem,.72rem + .18vw,.86rem);
+      --text-sm:clamp(.875rem,.84rem + .22vw,1rem);
+      --text-base:clamp(1rem,.97rem + .2vw,1.08rem);
+      --text-lg:clamp(1.15rem,1.02rem + .5vw,1.45rem);
+      --text-xl:clamp(1.5rem,1.24rem + 1.1vw,2.1rem);
+      --text-2xl:clamp(2.2rem,1.5rem + 2.6vw,4rem);
+      --space-2:.5rem;--space-3:.75rem;--space-4:1rem;--space-5:1.25rem;--space-6:1.5rem;--space-8:2rem;--space-10:2.5rem;--space-12:3rem;--space-16:4rem;
+      --bg:#f7f5ef;--surface:#fffdfa;--surface-2:#f6f2ea;--surface-3:#ede7dc;--border:#ddd6ca;
+      --text:#1f1d18;--muted:#6c675e;--faint:#9a9388;--inverse:#fbfaf7;
+      --primary:#0b666b;--primary-2:#114e53;--primary-soft:#d2e4e2;--accent:#ad4a75;
+      --warning:#a05b2b;--success:#447f2a;--blue:#2d6f95;--purple:#7b53be;
+      --radius-sm:.9rem;--radius-md:1.15rem;--radius-lg:1.5rem;--radius-xl:2rem;--radius-full:9999px;
+      --shadow-sm:0 2px 6px rgba(26,21,15,.05),0 14px 24px rgba(26,21,15,.04);
+      --shadow-md:0 12px 32px rgba(26,21,15,.08),0 30px 80px rgba(26,21,15,.06);
+      --font-body:'Inter','Noto Sans KR',sans-serif;--font-display:'Inter','Noto Sans KR',sans-serif;
+    }
+    [data-theme="dark"]{
+      --bg:#131210;--surface:#1b1a17;--surface-2:#23211d;--surface-3:#2c2924;--border:#3a352e;
+      --text:#ece7de;--muted:#b7b1a6;--faint:#857e72;--inverse:#181714;
+      --primary:#63a7ad;--primary-2:#4f9096;--primary-soft:#2c3b3c;--accent:#d17ba3;
+      --warning:#d19a63;--success:#89bf69;--blue:#7eb9db;--purple:#ba9af1;
+      --shadow-sm:0 2px 8px rgba(0,0,0,.26),0 16px 30px rgba(0,0,0,.18);
+      --shadow-md:0 16px 40px rgba(0,0,0,.34),0 36px 90px rgba(0,0,0,.26);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:linear-gradient(180deg,#fbfaf6 0%,var(--bg) 34%,#f6f2ea 100%);color:var(--text);font:400 var(--text-base)/1.72 var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
+    img,svg{display:block;max-width:100%} button,input{font:inherit;color:inherit} .app{min-height:100dvh}
+    .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,#fbfaf6 84%,transparent);backdrop-filter:blur(22px);border-bottom:1px solid color-mix(in srgb,var(--text) 7%,transparent)}
+    .topbar-inner,.container{width:min(100% - 24px,1180px);margin-inline:auto}.topbar-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+    .brand{display:flex;align-items:center;gap:14px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 32%,white));display:grid;place-items:center;color:white;box-shadow:var(--shadow-sm)}
+    .brand h1{margin:0;font:800 var(--text-lg)/1.1 var(--font-display);letter-spacing:-.02em}.brand p{margin:0;color:var(--muted);font-size:var(--text-sm)}
+    .toolbar{display:flex;align-items:center;gap:10px}.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:var(--radius-full);background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);color:var(--muted);font-size:var(--text-sm)}
+    .theme-toggle{width:44px;height:44px;border-radius:999px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);background:var(--surface)}
+    main{padding:28px 0 46px}.hero{display:grid;grid-template-columns:1fr;gap:24px}.panel{background:linear-gradient(180deg,color-mix(in srgb,var(--surface) 98%,transparent),var(--surface));border:1px solid color-mix(in srgb,var(--text) 7%,transparent);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .hero-copy{padding:42px;position:relative;overflow:hidden}.hero-copy::before{content:'';position:absolute;inset:0 auto auto 0;width:100%;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--primary) 18%,transparent),transparent 60%)}.hero-copy::after{content:'';position:absolute;inset:auto -10% -24% auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 10%,transparent),transparent 66%);pointer-events:none}
+    .hero h2{max-width:11ch;font:800 clamp(2.4rem,1.7rem + 2.5vw,4.3rem)/1.04 var(--font-display);letter-spacing:-.055em;margin:0;text-wrap:balance}.hero p{margin:20px 0 0;max-width:66ch;color:var(--muted);font-size:clamp(1.02rem,.98rem + .18vw,1.12rem);line-height:1.9;text-wrap:pretty}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.btn{min-height:50px;padding:0 18px;border-radius:999px;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:.18s ease}
+    .btn-primary{background:var(--primary);color:var(--inverse);box-shadow:var(--shadow-sm)} .btn-primary:hover{background:var(--primary-2);transform:translateY(-1px)} .btn-secondary{background:var(--surface);border-color:color-mix(in srgb,var(--text) 10%,transparent)}
+    .notice{margin-top:26px;padding:18px 20px;border-radius:20px;background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 92%,transparent),var(--surface-2));border:1px solid color-mix(in srgb,var(--text) 7%,transparent);color:var(--muted);line-height:1.8}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;margin-top:28px}.survey,.results{padding:30px}.section-title{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}.section-title h3{font-size:var(--text-xl);letter-spacing:-.03em}.section-title p{color:var(--muted);font-size:var(--text-sm)}
+    .progress{width:100%;height:12px;border-radius:999px;background:var(--surface-3);overflow:hidden;margin:12px 0 22px}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 52%,white));transition:width .25s ease}
+    .question-card{padding:20px;background:linear-gradient(180deg,var(--surface-2),color-mix(in srgb,var(--surface-2) 78%,white));border:1px solid color-mix(in srgb,var(--text) 7%,transparent);border-radius:24px;margin-bottom:16px}.question-card h4{margin:0 0 12px;font-size:var(--text-base)}
+    .pair-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.choice{position:relative}.choice input{position:absolute;opacity:0;pointer-events:none}.choice label{height:100%;min-height:156px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;border-radius:22px;border:1px solid color-mix(in srgb,var(--text) 8%,transparent);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 84%,var(--surface-2)));cursor:pointer;transition:.18s ease}
+    .choice label:hover{transform:translateY(-1px);box-shadow:var(--shadow-sm)} .choice small{color:var(--faint);font-size:var(--text-xs);font-weight:800;text-transform:uppercase;letter-spacing:.04em}.choice strong{font-size:var(--text-base);line-height:1.72;letter-spacing:-.02em;text-wrap:pretty;word-break:keep-all}
+    .choice input:checked + label{border-color:color-mix(in srgb,var(--primary) 55%,var(--border));background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 10%,var(--surface)),color-mix(in srgb,var(--primary) 6%,var(--surface-2)));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 30%,transparent),var(--shadow-sm)}
+    .side{display:grid;gap:14px;align-self:start;position:sticky;top:84px}.side-card{padding:22px}.side-card h4{margin:0 0 10px;font-size:var(--text-lg);letter-spacing:-.02em}.side-card p{margin:0;color:var(--muted);font-size:var(--text-sm);line-height:1.85;text-wrap:pretty}
+    .results{display:none;margin-top:24px;overflow:hidden}.results.active{display:block}.result-shell{position:relative;overflow:hidden;border-radius:calc(var(--radius-xl) - 6px);background:linear-gradient(160deg,color-mix(in srgb,var(--primary) 6%,var(--surface)) 0%,var(--surface) 34%,color-mix(in srgb,var(--accent) 6%,var(--surface)) 100%);padding:28px}
+    .result-shell::before{content:'';position:absolute;inset:-20% auto auto 72%;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 18%,transparent),transparent 64%)}
+    .result-shell::after{content:'';position:absolute;inset:auto auto -18% -4%;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 14%,transparent),transparent 64%)}
+    .result-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}.result-top h3{font-size:var(--text-xl);letter-spacing:-.03em}.result-top p{margin-top:6px;color:var(--muted)}
+    .result-actions{display:flex;gap:10px;flex-wrap:wrap}.download-btn{background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 10%,transparent)}
+    .result-hero{position:relative;display:grid;grid-template-columns:1.04fr .96fr;gap:18px}.insight-card,.matrix-card,.type-card{padding:18px;border-radius:22px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);box-shadow:var(--shadow-sm)}
+    .tag{display:inline-flex;padding:6px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:var(--text-xs);font-weight:800;margin-bottom:10px}.score-list{display:grid;gap:12px;margin-top:16px}.score-row{display:grid;grid-template-columns:90px 1fr 54px;gap:12px;align-items:center}.bar{height:12px;background:var(--surface-3);border-radius:999px;overflow:hidden}.bar span{display:block;height:100%;border-radius:999px}
+    .matrix-card h4,.insight-card h4{margin:0 0 10px;font-size:var(--text-lg);letter-spacing:-.02em}.matrix-card{margin-bottom:14px}.matrix{display:grid;grid-template-columns:62px 1fr;grid-template-rows:1fr 42px;gap:8px}.y-label,.x-label{display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--muted);font-size:var(--text-sm);border-radius:14px}.y-label{writing-mode:vertical-rl;transform:rotate(180deg)}
+    .matrix-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,112px);gap:8px}.cell{padding:12px;border-radius:16px;background:var(--surface-2);border:1px dashed color-mix(in srgb,var(--text) 10%,transparent);font-size:var(--text-sm);color:var(--muted)}
+    .mode-dot{position:absolute;width:20px;height:20px;border-radius:999px;border:3px solid var(--surface);box-shadow:var(--shadow-sm)} .mode-tag{position:absolute;transform:translate(-50%,-50%);padding:5px 8px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in srgb,var(--text) 8%,transparent);font-size:var(--text-xs);font-weight:800;box-shadow:var(--shadow-sm)}
+    .type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}.type-card p,.insight-card p{margin:0;color:var(--muted)} .footer-note{margin-top:14px;color:var(--faint);font-size:var(--text-sm)}
+    .download-note{margin-top:10px;color:var(--muted);font-size:var(--text-sm)}
+    @media (max-width:980px){.content-grid,.result-hero{grid-template-columns:1fr}.side{position:static}}
+    @media (max-width:680px){.topbar-inner,.container{width:min(100% - 16px,1180px)} .hero-copy,.survey,.results{padding:18px}.hero h2{max-width:none;font-size:clamp(2.1rem,1.6rem + 3vw,2.9rem)}.hero p{font-size:1rem;line-height:1.82}.pair-grid,.type-grid{grid-template-columns:1fr}.result-top{flex-direction:column}.result-actions{width:100%}.result-actions .btn{width:100%}.matrix{grid-template-columns:1fr;grid-template-rows:auto auto auto}.y-label{writing-mode:horizontal-tb;transform:none}.matrix-grid{grid-template-rows:repeat(3,96px)} .score-row{grid-template-columns:74px 1fr 42px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7c2.2-2.4 4.3-3.6 7-3.6S16.8 4.6 19 7"/><path d="M5.5 17c1.9 2.2 4.1 3.3 6.5 3.3s4.6-1.1 6.5-3.3"/><path d="M8 9.5h8M8 14.5h8"/></svg>
+          </div>
+          <div>
+            <h1>갈등유형 자가진단</h1>
+            <p>비공식 교육용 · 강제선택형 문항</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="pill">결과 이미지 저장 지원</div>
+          <button class="theme-toggle" data-theme-toggle aria-label="모드 전환">☾</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <section class="hero">
+          <div class="panel hero-copy">
+            <h2>두 선택지 중<br>나와 더 가까운 문장을 고르세요.</h2>
+            <p>이 앱은 갈등 상황에서 내가 어떤 반응을 더 자주 선택하는지 살펴보는 비공식 교육용 자가진단 도구입니다. 각 문항에서 두 행동 문장 중 나와 더 가까운 하나를 고르면, 다섯 가지 갈등유형 경향을 계산해 주요 유형과 보조 유형, 점수 막대, 그리고 매트릭스 위치로 결과를 한눈에 보여줍니다.</p>
+            <div class="actions">
+              <button class="btn btn-primary" id="startBtn">진단 시작</button>
+              <button class="btn btn-secondary" id="scrollResultBtn">결과 보기</button>
+            </div>
+            <div class="notice">공식 TKI는 자기주장성과 협조성의 두 축 위에서 5가지 갈등유형을 설명합니다. 이 앱은 그 교육적 프레임만 참고한 비공식 학습용 버전입니다.</div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel survey" aria-labelledby="survey-title">
+            <div class="section-title">
+              <div>
+                <h3 id="survey-title">강제선택형 문항</h3>
+                <p>각 문항에서 두 문장 중 실제 내 반응에 더 가까운 하나를 고르세요.</p>
+              </div>
+              <div id="answerStatus" aria-live="polite">0 / 15 응답</div>
+            </div>
+            <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+            <form id="assessmentForm"></form>
+            <div class="actions">
+              <button class="btn btn-primary" type="button" id="submitBtn">결과 보기</button>
+              <button class="btn btn-secondary" type="button" id="resetBtn">다시 작성</button>
+            </div>
+          </section>
+
+          <aside class="side" aria-label="진단 안내">
+            <div class="panel side-card">
+              <h4>응답 방식</h4>
+              <p>각 문항은 두 행동 문장으로 구성됩니다. 둘 다 비슷하다면 “조금 더 자주 하는 쪽”을 고르세요.</p>
+            </div>
+          </aside>
+        </section>
+
+        <section id="results" class="panel results" aria-live="polite"></section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const questions = [
+      { a:{text:'회의가 길어지면 방향을 정하고 결론을 밀어가는 편이다.', type:'competing'}, b:{text:'회의가 길어지면 모두가 납득할 해법을 더 찾아보려는 편이다.', type:'collaborating'} },
+      { a:{text:'상대가 예민해 보이면 일단 대화를 미루는 편이다.', type:'avoiding'}, b:{text:'상대가 예민해 보여도 관계를 위해 내가 한발 물러서는 편이다.', type:'accommodating'} },
+      { a:{text:'완벽한 해법보다 빨리 합의하는 쪽이 낫다고 본다.', type:'compromising'}, b:{text:'시간이 걸려도 서로 모두 만족할 해법을 찾는 편이 낫다.', type:'collaborating'} },
+      { a:{text:'내 판단이 맞다고 생각하면 반대가 있어도 추진하는 편이다.', type:'competing'}, b:{text:'내 판단이 있어도 상대 입장을 먼저 충분히 듣는 편이다.', type:'accommodating'} },
+      { a:{text:'작은 갈등은 굳이 꺼내지 않고 넘기는 편이다.', type:'avoiding'}, b:{text:'작은 갈등도 중간 지점을 찾아 빨리 정리하는 편이다.', type:'compromising'} },
+      { a:{text:'긴급 상황에서는 토론보다 빠른 결정을 우선한다.', type:'competing'}, b:{text:'긴급 상황이어도 함께 푸는 방식이 장기적으로 낫다고 본다.', type:'collaborating'} },
+      { a:{text:'상대 요구가 더 절실해 보이면 내 요구를 줄이는 편이다.', type:'accommodating'}, b:{text:'상대 요구와 내 요구를 둘 다 살릴 방법을 찾는 편이다.', type:'collaborating'} },
+      { a:{text:'갈등이 커질 것 같으면 자리를 피하거나 침묵하는 편이다.', type:'avoiding'}, b:{text:'갈등이 커질 것 같으면 서로 조금씩 양보하자고 제안하는 편이다.', type:'compromising'} },
+      { a:{text:'원칙이 걸린 문제라면 분명하게 선을 긋는 편이다.', type:'competing'}, b:{text:'원칙이 걸린 문제라도 관계 손상을 줄이는 쪽을 고민한다.', type:'accommodating'} },
+      { a:{text:'대립이 생기면 핵심 쟁점을 끝까지 파고드는 편이다.', type:'collaborating'}, b:{text:'대립이 생기면 지금 가능한 수준에서 합의하는 편이다.', type:'compromising'} },
+      { a:{text:'중요하지 않은 이슈는 굳이 다투지 않고 넘긴다.', type:'avoiding'}, b:{text:'중요하지 않은 이슈는 상대 뜻을 따라주는 편이다.', type:'accommodating'} },
+      { a:{text:'팀이 흔들릴 때는 누군가 분명히 방향을 잡아야 한다고 본다.', type:'competing'}, b:{text:'팀이 흔들릴 때일수록 모두가 참여해 답을 만들어야 한다고 본다.', type:'collaborating'} },
+      { a:{text:'상대가 체면을 중시하면 내 주장을 조금 접는 편이다.', type:'accommodating'}, b:{text:'상대가 체면을 중시해도 핵심은 짚고 넘어가는 편이다.', type:'compromising'} },
+      { a:{text:'불편한 이슈는 생각을 정리할 때까지 말을 아끼는 편이다.', type:'avoiding'}, b:{text:'불편한 이슈는 바로 꺼내기보다 서로 수용 가능한 조건부터 찾는다.', type:'compromising'} },
+      { a:{text:'성과가 걸린 문제에서는 강하게 밀어붙일 필요가 있다고 본다.', type:'competing'}, b:{text:'성과가 걸린 문제일수록 이해관계를 함께 맞추는 게 중요하다고 본다.', type:'collaborating'} }
+    ];
+
+    const styles = {
+      competing:{label:'경쟁',color:'var(--warning)',axis:'높은 자기주장 · 낮은 협조',summary:'핵심이 중요하거나 긴급할 때 결단력 있게 밀어붙이는 경향입니다.',strength:'빠른 결정과 책임 명확화에 유리합니다.',caution:'과하면 압박감과 관계 손상을 낳을 수 있습니다.',practice:'결정 전 상대의 우려를 한 번 더 묻는 연습이 도움이 됩니다.',x:86,y:18},
+      collaborating:{label:'협력',color:'var(--success)',axis:'높은 자기주장 · 높은 협조',summary:'서로의 요구를 함께 충족하는 해법을 찾으려는 경향입니다.',strength:'복잡한 문제에서 장기적 신뢰를 만들기 좋습니다.',caution:'시간과 에너지가 많이 들 수 있습니다.',practice:'긴급 상황에서는 우선순위를 정해 속도를 조절해 보세요.',x:86,y:86},
+      avoiding:{label:'회피',color:'var(--blue)',axis:'낮은 자기주장 · 낮은 협조',summary:'갈등이 격해졌거나 중요도가 낮을 때 한발 물러서는 경향입니다.',strength:'불필요한 소모전을 줄이고 시간을 벌 수 있습니다.',caution:'필요한 대화까지 미루면 문제를 키울 수 있습니다.',practice:'피할 갈등과 다룰 갈등을 구분하는 기준을 세워 보세요.',x:16,y:18},
+      accommodating:{label:'수용',color:'var(--purple)',axis:'낮은 자기주장 · 높은 협조',summary:'관계와 조화를 위해 상대의 요구를 우선하는 경향입니다.',strength:'긴장 완화와 관계 회복에 도움이 됩니다.',caution:'내 필요가 반복적으로 밀리면 피로와 숨은 불만이 쌓일 수 있습니다.',practice:'양보 전에 지켜야 할 최소선을 먼저 정해 보세요.',x:16,y:86},
+      compromising:{label:'절충',color:'var(--primary)',axis:'중간 수준',summary:'현실적인 중간 해법을 빠르게 찾으려는 경향입니다.',strength:'시간이 제한된 상황에서 합의를 이끌기 쉽습니다.',caution:'근본 원인을 충분히 다루지 못할 수 있습니다.',practice:'절충 전에 더 나은 공동해법이 가능한지 짧게 점검해 보세요.',x:51,y:51}
+    };
+
+    const form = document.getElementById('assessmentForm');
+    const answerStatus = document.getElementById('answerStatus');
+    const progressBar = document.getElementById('progressBar');
+    const resultsEl = document.getElementById('results');
+
+    function renderQuestions() {
+      form.innerHTML = questions.map((q, i) => `
+        <fieldset class="question-card">
+          <legend><h4>${i + 1}. 갈등 상황에서 더 가까운 반응은?</h4></legend>
+          <div class="pair-grid" role="radiogroup" aria-label="문항 ${i + 1}">
+            <div class="choice">
+              <input id="q${i}_a" type="radio" name="q${i}" value="a">
+              <label for="q${i}_a"><small>선택 A</small><strong>${q.a.text}</strong></label>
+            </div>
+            <div class="choice">
+              <input id="q${i}_b" type="radio" name="q${i}" value="b">
+              <label for="q${i}_b"><small>선택 B</small><strong>${q.b.text}</strong></label>
+            </div>
+          </div>
+        </fieldset>
+      `).join('');
+    }
+
+    function getAnswers() {
+      return questions.map((_, i) => form.querySelector(`input[name="q${i}"]:checked`)?.value || null);
+    }
+
+    function updateProgress() {
+      const answered = getAnswers().filter(Boolean).length;
+      answerStatus.textContent = `${answered} / ${questions.length} 응답`;
+      progressBar.style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function calculateResults() {
+      const answers = getAnswers();
+      if (answers.some(v => v === null)) {
+        alert('모든 문항에 응답한 뒤 결과를 확인해 주세요.');
+        return null;
+      }
+      const totals = { competing:0, collaborating:0, avoiding:0, accommodating:0, compromising:0 };
+      questions.forEach((q, i) => {
+        const picked = answers[i] === 'a' ? q.a.type : q.b.type;
+        totals[picked] += 1;
+      });
+      const ranked = Object.entries(totals).sort((a,b) => b[1] - a[1]);
+      const resultRows = ranked.map(([key, score]) => ({ key, score, percent: Math.round((score / 6) * 100) }));
+      return { totals, ranked, resultRows };
+    }
+
+    function renderMatrix(primaryKey) {
+      const dots = Object.entries(styles).map(([key, item]) => {
+        const scaleX = `${item.x}%`;
+        const scaleY = `${100 - item.y}%`;
+        const active = key === primaryKey;
+        return `
+          <div class="mode-dot" style="left:${scaleX}; top:${scaleY}; background:${item.color}; ${active ? 'transform:scale(1.18); outline:4px solid color-mix(in srgb,'+item.color+' 18%, transparent);' : ''}"></div>
+          <div class="mode-tag" style="left:${scaleX}; top:calc(${scaleY} - 18px); ${active ? 'font-size:.82rem;' : ''}">${item.label}</div>
+        `;
+      }).join('');
+      return `
+        <div class="matrix-card">
+          <h4>갈등유형 매트릭스</h4>
+          <div class="matrix">
+            <div class="y-label">협조성 높음</div>
+            <div class="matrix-grid" aria-label="자기주장성과 협조성 매트릭스">
+              <div class="cell">수용</div><div class="cell"></div><div class="cell">협력</div>
+              <div class="cell"></div><div class="cell" style="display:grid;place-items:center">절충</div><div class="cell"></div>
+              <div class="cell">회피</div><div class="cell"></div><div class="cell">경쟁</div>
+              ${dots}
+            </div>
+            <div></div>
+            <div class="x-label">자기주장성 낮음 ← → 높음</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResults(data) {
+      const primaryKey = data.ranked[0][0];
+      const secondaryKey = data.ranked[1][0];
+      const primary = styles[primaryKey];
+      const secondary = styles[secondaryKey];
+      const bars = data.resultRows.map(row => `
+        <div class="score-row">
+          <strong>${styles[row.key].label}</strong>
+          <div class="bar"><span style="width:${Math.min(100,row.percent)}%; background:${styles[row.key].color};"></span></div>
+          <span>${row.score}회</span>
+        </div>
+      `).join('');
+      const cards = Object.entries(styles).map(([key, item]) => `
+        <article class="type-card">
+          <span class="tag">${item.axis}</span>
+          <h4 style="margin:0 0 8px; font-size:var(--text-base);">${item.label}</h4>
+          <p>${item.summary}</p>
+        </article>
+      `).join('');
+
+      resultsEl.innerHTML = `
+        <div class="result-shell" id="resultCaptureArea">
+          <div class="result-top">
+            <div>
+              <h3>진단 결과</h3>
+              <p>가장 높은 경향은 <strong>${primary.label}</strong>, 다음은 <strong>${secondary.label}</strong>입니다.</p>
+            </div>
+            <div class="result-actions no-capture">
+              <button class="btn download-btn" type="button" id="downloadPngBtn">결과 이미지 다운로드</button>
+            </div>
+          </div>
+          <div class="result-hero">
+            <div>
+              <div class="insight-card">
+                <span class="tag">주요 유형</span>
+                <h4 style="margin:0 0 8px; font-size:var(--text-xl);">${primary.label}</h4>
+                <p style="margin-bottom:8px;">${primary.summary}</p>
+                <p>${primary.axis}</p>
+              </div>
+              <div class="score-list">${bars}</div>
+            </div>
+            <div>
+              ${renderMatrix(primaryKey)}
+              <div class="insight-card">
+                <h4>강점</h4>
+                <p>${primary.strength}</p>
+              </div>
+              <div class="insight-card">
+                <h4>주의점</h4>
+                <p>${primary.caution}</p>
+              </div>
+              <div class="insight-card">
+                <h4>연습 제안</h4>
+                <p>${primary.practice}</p>
+              </div>
+              <div class="insight-card">
+                <h4>보조 유형: ${secondary.label}</h4>
+                <p>${secondary.summary}</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:18px;">
+            <h4 style="margin:0 0 10px; font-size:var(--text-lg);">다섯 스타일 한눈에 보기</h4>
+            <div class="type-grid">${cards}</div>
+          </div>
+          <p class="download-note no-capture">이미지에는 결과 카드만 담기며, 다운로드 버튼은 제외됩니다.</p>
+          <p class="footer-note">이 문항은 공식 TKI 문항을 재사용하지 않고 새롭게 작성한 교육용 문항입니다. 결과는 워크숍 대화와 자기성찰을 돕기 위한 비공식 참고자료입니다.</p>
+        </div>
+      `;
+      resultsEl.classList.add('active');
+      resultsEl.scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('downloadPngBtn').addEventListener('click', downloadResultImage);
+    }
+
+    async function downloadResultImage() {
+      const capture = document.getElementById('resultCaptureArea');
+      if (!capture || !window.htmlToImage) {
+        alert('이미지 다운로드 기능을 불러오지 못했습니다.');
+        return;
+      }
+      const hidden = [...capture.querySelectorAll('.no-capture')];
+      hidden.forEach(el => el.style.visibility = 'hidden');
+      try {
+        const dataUrl = await window.htmlToImage.toPng(capture, {
+          pixelRatio: 2,
+          backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--surface').trim() || '#ffffff',
+          cacheBust: true
+        });
+        const link = document.createElement('a');
+        link.download = 'conflict-style-result.png';
+        link.href = dataUrl;
+        link.click();
+      } catch (e) {
+        alert('이미지 생성 중 문제가 발생했습니다. 다시 시도해 주세요.');
+      } finally {
+        hidden.forEach(el => el.style.visibility = '');
+      }
+    }
+
+    form.addEventListener('change', updateProgress);
+    document.getElementById('submitBtn').addEventListener('click', () => { const data = calculateResults(); if (data) renderResults(data); });
+    document.getElementById('resetBtn').addEventListener('click', () => { form.reset(); resultsEl.classList.remove('active'); resultsEl.innerHTML=''; updateProgress(); window.scrollTo({top:0, behavior:'smooth'}); });
+    document.getElementById('startBtn').addEventListener('click', () => document.getElementById('survey-title').scrollIntoView({behavior:'smooth', block:'start'}));
+    document.getElementById('scrollResultBtn').addEventListener('click', () => document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'}));
+
+    (function(){
+      const toggle = document.querySelector('[data-theme-toggle]');
+      const root = document.documentElement;
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+      toggle.textContent = theme === 'dark' ? '☀' : '☾';
+      toggle.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        toggle.textContent = theme === 'dark' ? '☀' : '☾';
+      });
+    })();
+
+    renderQuestions();
+    updateProgress();
+  </script>
+</body>
+</html>
